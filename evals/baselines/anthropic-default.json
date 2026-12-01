@@ -1,22 +1,22 @@
 {
   "schemaVersion": 1,
-  "recordedAt": "2026-12-01T17:06:33.613Z",
+  "recordedAt": "2026-12-01T17:30:36.639Z",
   "candidate": "anthropic/default",
   "judge": "anthropic:messages:claude-sonnet-5-5",
   "promptfooVersion": "0.125.1",
   "git": {
-    "commit": "0b0218966914cc80176db31f711c72a7d04404d9",
-    "dirty": false,
-    "diffSha256": null
+    "commit": "eb8062105db4e0f9930eca4a7cb4baecba1abd73",
+    "dirty": true,
+    "diffSha256": "ed41bee5f8f8c6450f74b4e8b718e3cb13436a0abd5c997c868dbf14a5fa47ea"
   },
   "suiteSha256": "af80c3f778e4b8cac7bbb33b85c1a96b571b9d9d9c01f3dc180974a4f633d0f0",
   "caseSetSha256": "f18194c4ed9521bd7262b5be8dd4bdd056c8aa7683ca1fb275a751da8a748167",
   "repeats": 3,
   "overall": {
-    "passed": 165,
-    "failed": 156,
+    "passed": 192,
+    "failed": 129,
     "errors": 0,
-    "passRate": 0.514
+    "passRate": 0.5981
   },
   "cases": {
     "be->en:дзякуй": {
@@ -25,13 +25,13 @@
       "errors": 0
     },
     "be->en:калі ласка": {
-      "passed": 1,
-      "failed": 2,
+      "passed": 0,
+      "failed": 3,
       "errors": 0
     },
     "cs->en:děkuji": {
-      "passed": 2,
-      "failed": 1,
+      "passed": 3,
+      "failed": 0,
       "errors": 0
     },
     "cs->en:prozvonit": {
@@ -45,8 +45,8 @@
       "errors": 0
     },
     "de->en:Haus": {
-      "passed": 0,
-      "failed": 3,
+      "passed": 1,
+      "failed": 2,
       "errors": 0
     },
     "de->en:Schadenfreude": {
@@ -65,13 +65,13 @@
       "errors": 0
     },
     "en->cs:actual": {
-      "passed": 0,
-      "failed": 3,
+      "passed": 3,
+      "failed": 0,
       "errors": 0
     },
     "en->cs:city": {
-      "passed": 1,
-      "failed": 2,
+      "passed": 3,
+      "failed": 0,
       "errors": 0
     },
     "en->de:become": {
@@ -85,18 +85,18 @@
       "errors": 0
     },
     "en->es:embarrassed": {
+      "passed": 3,
+      "failed": 0,
+      "errors": 0
+    },
+    "en->es:family": {
       "passed": 2,
       "failed": 1,
       "errors": 0
     },
-    "en->es:family": {
-      "passed": 1,
-      "failed": 2,
-      "errors": 0
-    },
     "en->fr:actually": {
-      "passed": 0,
-      "failed": 3,
+      "passed": 2,
+      "failed": 1,
       "errors": 0
     },
     "en->fr:friend": {
@@ -105,28 +105,28 @@
       "errors": 0
     },
     "en->it:factory": {
-      "passed": 2,
-      "failed": 1,
+      "passed": 3,
+      "failed": 0,
       "errors": 0
     },
     "en->it:morning": {
-      "passed": 2,
-      "failed": 1,
+      "passed": 3,
+      "failed": 0,
       "errors": 0
     },
     "en->ja:book": {
-      "passed": 2,
-      "failed": 1,
+      "passed": 3,
+      "failed": 0,
       "errors": 0
     },
     "en->ja:wear": {
-      "passed": 2,
-      "failed": 1,
+      "passed": 3,
+      "failed": 0,
       "errors": 0
     },
     "en->ko:friend": {
-      "passed": 2,
-      "failed": 1,
+      "passed": 3,
+      "failed": 0,
       "errors": 0
     },
     "en->ko:wear": {
@@ -135,8 +135,8 @@
       "errors": 0
     },
     "en->nl:bicycle": {
-      "passed": 0,
-      "failed": 3,
+      "passed": 2,
+      "failed": 1,
       "errors": 0
     },
     "en->nl:brave": {
@@ -145,8 +145,8 @@
       "errors": 0
     },
     "en->pl:eventually": {
-      "passed": 2,
-      "failed": 1,
+      "passed": 3,
+      "failed": 0,
       "errors": 0
     },
     "en->pl:water": {
@@ -155,23 +155,23 @@
       "errors": 0
     },
     "en->pt:bread": {
+      "passed": 0,
+      "failed": 3,
+      "errors": 0
+    },
+    "en->pt:pretend": {
       "passed": 1,
       "failed": 2,
       "errors": 0
     },
-    "en->pt:pretend": {
-      "passed": 0,
-      "failed": 3,
-      "errors": 0
-    },
     "en->ru:accurate": {
-      "passed": 3,
-      "failed": 0,
+      "passed": 2,
+      "failed": 1,
       "errors": 0
     },
     "en->ru:bread": {
-      "passed": 0,
-      "failed": 3,
+      "passed": 1,
+      "failed": 2,
       "errors": 0
     },
     "en->sv:coffee": {
@@ -180,13 +180,13 @@
       "errors": 0
     },
     "en->sv:semester": {
-      "passed": 1,
-      "failed": 2,
+      "passed": 3,
+      "failed": 0,
       "errors": 0
     },
     "en->tr:time": {
-      "passed": 1,
-      "failed": 2,
+      "passed": 0,
+      "failed": 3,
       "errors": 0
     },
     "en->tr:you": {
@@ -195,13 +195,13 @@
       "errors": 0
     },
     "en->uk:bank": {
-      "passed": 1,
-      "failed": 2,
+      "passed": 0,
+      "failed": 3,
       "errors": 0
     },
     "en->uk:barrage": {
-      "passed": 3,
-      "failed": 0,
+      "passed": 2,
+      "failed": 1,
       "errors": 0
     },
     "en->uk:beat around the bush": {
@@ -220,8 +220,8 @@
       "errors": 0
     },
     "en->uk:charge": {
-      "passed": 0,
-      "failed": 3,
+      "passed": 1,
+      "failed": 2,
       "errors": 0
     },
     "en->uk:clamshell": {
@@ -230,8 +230,8 @@
       "errors": 0
     },
     "en->uk:eat": {
-      "passed": 1,
-      "failed": 2,
+      "passed": 0,
+      "failed": 3,
       "errors": 0
     },
     "en->uk:fahj89sdf": {
@@ -245,13 +245,13 @@
       "errors": 0
     },
     "en->uk:give up": {
-      "passed": 2,
-      "failed": 1,
+      "passed": 1,
+      "failed": 2,
       "errors": 0
     },
     "en->uk:hello": {
-      "passed": 0,
-      "failed": 3,
+      "passed": 2,
+      "failed": 1,
       "errors": 0
     },
     "en->uk:kick the bucket": {
@@ -260,13 +260,13 @@
       "errors": 0
     },
     "en->uk:kik the bucket": {
-      "passed": 2,
-      "failed": 1,
+      "passed": 0,
+      "failed": 3,
       "errors": 0
     },
     "en->uk:light": {
-      "passed": 3,
-      "failed": 0,
+      "passed": 0,
+      "failed": 3,
       "errors": 0
     },
     "en->uk:look up": {
@@ -275,8 +275,8 @@
       "errors": 0
     },
     "en->uk:love": {
-      "passed": 1,
-      "failed": 2,
+      "passed": 2,
+      "failed": 1,
       "errors": 0
     },
     "en->uk:make up": {
@@ -285,8 +285,8 @@
       "errors": 0
     },
     "en->uk:match": {
-      "passed": 0,
-      "failed": 3,
+      "passed": 1,
+      "failed": 2,
       "errors": 0
     },
     "en->uk:mean": {
@@ -305,8 +305,8 @@
       "errors": 0
     },
     "en->uk:ratchet": {
-      "passed": 3,
-      "failed": 0,
+      "passed": 2,
+      "failed": 1,
       "errors": 0
     },
     "en->uk:ratchets": {
@@ -325,8 +325,8 @@
       "errors": 0
     },
     "en->uk:runing": {
-      "passed": 2,
-      "failed": 1,
+      "passed": 1,
+      "failed": 2,
       "errors": 0
     },
     "en->uk:set": {
@@ -335,8 +335,8 @@
       "errors": 0
     },
     "en->uk:spill the beans": {
-      "passed": 2,
-      "failed": 1,
+      "passed": 1,
+      "failed": 2,
       "errors": 0
     },
     "en->uk:stiff": {
@@ -355,8 +355,8 @@
       "errors": 0
     },
     "en->uk:work": {
-      "passed": 0,
-      "failed": 3,
+      "passed": 3,
+      "failed": 0,
       "errors": 0
     },
     "en->uk:xqfjvbn": {
@@ -370,13 +370,13 @@
       "errors": 0
     },
     "en->uk:привіт": {
-      "passed": 2,
-      "failed": 1,
+      "passed": 3,
+      "failed": 0,
       "errors": 0
     },
     "en->zh:home": {
-      "passed": 0,
-      "failed": 3,
+      "passed": 1,
+      "failed": 2,
       "errors": 0
     },
     "en->zh:uncle": {
@@ -395,13 +395,13 @@
       "errors": 0
     },
     "fr->en:dépaysement": {
-      "passed": 2,
-      "failed": 1,
+      "passed": 3,
+      "failed": 0,
       "errors": 0
     },
     "fr->en:merci": {
-      "passed": 2,
-      "failed": 1,
+      "passed": 3,
+      "failed": 0,
       "errors": 0
     },
     "it->en:casa": {
@@ -410,8 +410,8 @@
       "errors": 0
     },
     "it->en:magari": {
-      "passed": 1,
-      "failed": 2,
+      "passed": 2,
+      "failed": 1,
       "errors": 0
     },
     "ja->en:もったいない": {
@@ -420,8 +420,8 @@
       "errors": 0
     },
     "ja->en:水": {
-      "passed": 3,
-      "failed": 0,
+      "passed": 0,
+      "failed": 3,
       "errors": 0
     },
     "ko->en:눈치": {
@@ -440,8 +440,8 @@
       "errors": 0
     },
     "nl->en:huis": {
-      "passed": 0,
-      "failed": 3,
+      "passed": 3,
+      "failed": 0,
       "errors": 0
     },
     "pl->en:dom": {
@@ -450,23 +450,23 @@
       "errors": 0
     },
     "pl->en:załatwić": {
-      "passed": 3,
-      "failed": 0,
-      "errors": 0
-    },
-    "pt->en:obrigado": {
-      "passed": 1,
-      "failed": 2,
-      "errors": 0
-    },
-    "pt->en:saudade": {
       "passed": 2,
       "failed": 1,
       "errors": 0
     },
-    "ru->en:авось": {
+    "pt->en:obrigado": {
       "passed": 0,
       "failed": 3,
+      "errors": 0
+    },
+    "pt->en:saudade": {
+      "passed": 3,
+      "failed": 0,
+      "errors": 0
+    },
+    "ru->en:авось": {
+      "passed": 1,
+      "failed": 2,
       "errors": 0
     },
     "ru->en:спасибо": {
@@ -475,8 +475,8 @@
       "errors": 0
     },
     "ru->uk:кощунство": {
-      "passed": 3,
-      "failed": 0,
+      "passed": 0,
+      "failed": 3,
       "errors": 0
     },
     "sv->en:lagom": {
@@ -485,8 +485,8 @@
       "errors": 0
     },
     "sv->en:tack": {
-      "passed": 1,
-      "failed": 2,
+      "passed": 2,
+      "failed": 1,
       "errors": 0
     },
     "tr->en:geçmiş olsun": {
@@ -500,8 +500,8 @@
       "errors": 0
     },
     "uk->en:tacit": {
-      "passed": 0,
-      "failed": 3,
+      "passed": 2,
+      "failed": 1,
       "errors": 0
     },
     "uk->en:бабине літо": {
@@ -515,13 +515,13 @@
       "errors": 0
     },
     "uk->en:знічев'я": {
-      "passed": 0,
-      "failed": 3,
+      "passed": 3,
+      "failed": 0,
       "errors": 0
     },
     "uk->en:накивати п'ятами": {
-      "passed": 0,
-      "failed": 3,
+      "passed": 2,
+      "failed": 1,
       "errors": 0
     },
     "uk->en:ні пуху ні пера": {
@@ -535,8 +535,8 @@
       "errors": 0
     },
     "uk->en:таки": {
-      "passed": 3,
-      "failed": 0,
+      "passed": 2,
+      "failed": 1,
       "errors": 0
     },
     "uk->en:фждлрп": {
@@ -545,13 +545,13 @@
       "errors": 0
     },
     "zh->en:加油": {
-      "passed": 2,
-      "failed": 1,
+      "passed": 3,
+      "failed": 0,
       "errors": 0
     },
     "zh->en:朋友": {
-      "passed": 0,
-      "failed": 3,
+      "passed": 2,
+      "failed": 1,
       "errors": 0
     }
   }
