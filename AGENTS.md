@@ -145,7 +145,7 @@ Key invariant: **the failure toast must not flash when the system-voice fallback
 
 A Promptfoo-driven end-to-end harness over the production `translateWord` path. The eval target is the processed application behavior users rely on: a parsed, schema-validated, de-duplicated translation result, or a mapped domain error. It is not a raw model-output eval.
 
-Every run names its candidates and its judge on the command line: `npm run eval -- --model <route>[/<model>] [--model …] --judge <route>/<model>`. Both flags are required, and both take `<route>/<model>` split at the first slash, the convention Inspect AI and LiteLLM use. A route names who receives the request and bills it.
+Every run names its candidates and its judge on the command line: `npm run eval -- --model <route>[/<model>][@<effort>] [--model …] --judge <route>/<model>`. Both flags are required, and both take `<route>/<model>` split at the first slash, the convention Inspect AI and LiteLLM use. A route names who receives the request and bills it.
 
 | Route | `--model` (candidate) | `--judge` (Promptfoo ID it becomes) | Credentials |
 |---|---|---|---|
@@ -157,7 +157,7 @@ Every run names its candidates and its judge on the command line: `npm run eval 
 | `vertex` | — (no app transport) | `vertex:<model>` | Google Cloud login (ADC) + `GOOGLE_CLOUD_PROJECT` |
 | `bedrock` | — (no app transport) | `bedrock:converse:<model-id>` | AWS credentials + `AWS_BEDROCK_REGION` |
 
-A route alone (`--model anthropic`) leaves the model unset, so the app sends its default model with that model's own `reasoningEffort`. Passing the default's ID explicitly is a different request (the effort is dropped), so CI and release checks use the route alone.
+A route alone (`--model anthropic`) leaves the model unset, so the app sends its default model with that model's own `reasoningEffort`. Passing the default's ID explicitly is a different request (the effort is dropped), so CI and release checks use the route alone. A trailing `@<effort>` (`--model anthropic/claude-opus-5-5@low`) sends that effort instead and becomes part of the candidate's label, so each effort keeps its own scores and baseline.
 
 ## Layout
 
