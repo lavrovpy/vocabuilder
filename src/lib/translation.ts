@@ -81,7 +81,10 @@ CRITICAL RULES:
 11. "translation" is the ONE ${target.name} word or phrase a translator would put in a sentence in place of the ${source.name} item for this sense — not a list of synonyms, not a definition. Never join alternatives with commas, slashes or semicolons: pick the most common one, and if the alternatives mean different things, make them separate senses. A short descriptive phrase is allowed only when ${target.name} has no equivalent word.
 12. Write every word in "translation" and "example" in one alphabet: never put Latin letters inside a Cyrillic word or vice versa, even where the letters look alike.
 
-Provide up to 5 distinct meanings (senses), ordered from most common first.
+List the senses a good bilingual learner's dictionary would give for this item (the corrected form if misspelled), most common first, at most 5. Most everyday words need only one or two; never add a sense to reach a number. Do NOT add:
+- a part of speech the item does not take on its own (English "teacher" is never an adjective; "kitchen" in "kitchen table" is still a noun);
+- a sense that belongs to a related word rather than this form: a derived word ("happy" ≠ "happiness"), another inflected form or lemma, or a compound that contains the item ("post office" is not a sense of "office");
+- a sense that only restates or narrows another sense with a different gloss.
 Each sense MUST have a different translation or a different part of speech — do NOT repeat the same translation+partOfSpeech pair.
 If there is only one meaning, return exactly one sense.
 Respond ONLY with valid JSON:
