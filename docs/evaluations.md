@@ -23,7 +23,7 @@ The three run scripts take the same `--model` and `--judge` flags, and the case 
 
 ## Configure candidates and the judge
 
-Both flags take `<route>/<model>`, split at the first slash. A route alone (`--model anthropic`) runs the extension's default model for that provider with its own reasoning effort; passing the default's ID explicitly drops that effort, so CI uses the route alone. `--judge` always needs a model.
+Both flags take `<route>/<model>`, split at the first slash. A route alone (`--model anthropic`) runs the extension's default model for that provider with its own reasoning effort; passing the default's ID explicitly drops that effort, so CI uses the route alone. To compare effort levels, end `--model` with `@<effort>`: `--model anthropic/claude-sonnet-5-5@low` sends `low`, and the effort becomes part of the candidate's name, so each setting gets its own scores and baseline. `--judge` always needs a model.
 
 | Route               | `--model`                                              | `--judge` becomes             | Credentials                                                |
 | ------------------- | ------------------------------------------------------ | ----------------------------- | ---------------------------------------------------------- |

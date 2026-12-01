@@ -289,9 +289,7 @@ describe("VocabuilderTranslateWordProvider", () => {
     vi.stubEnv("EVAL_GEMINI_BASE_URL", "http://127.0.0.1:8317");
 
     await callWith(new VocabuilderTranslateWordProvider({ config: { provider: "gemini" } }));
-    expect(sentRequest().url).toBe(
-      "http://127.0.0.1:8317/v1beta/models/gemini-3.5-flash-lite:generateContent",
-    );
+    expect(sentRequest().url).toBe("http://127.0.0.1:8317/v1beta/models/gemini-3.5-flash-lite:generateContent");
   });
 
   it("sends an openrouter candidate to OpenRouter with OPENROUTER_API_KEY and the given model", async () => {
@@ -299,7 +297,9 @@ describe("VocabuilderTranslateWordProvider", () => {
     vi.stubEnv("OPENAI_API_KEY", "sk-not-this-one");
 
     await callWith(
-      new VocabuilderTranslateWordProvider({ config: { provider: "openrouter", model: "google/gemini-3.5-flash-lite" } }),
+      new VocabuilderTranslateWordProvider({
+        config: { provider: "openrouter", model: "google/gemini-3.5-flash-lite" },
+      }),
     );
     const { url, headers, body } = sentRequest();
     expect(url).toBe("https://openrouter.ai/api/v1/chat/completions");
@@ -320,6 +320,24 @@ describe("VocabuilderTranslateWordProvider", () => {
     await callWith(new VocabuilderTranslateWordProvider({ config: { provider: "openai", model: "gpt-custom" } }));
     expect(sentRequest().body.model).toBe("gpt-custom");
     expect(sentRequest().body).not.toHaveProperty("reasoning_effort");
+  });
+
+  it("sends a configured effort with a named model and in place of the default model's effort", async () => {
+    vi.stubEnv("ANTHROPIC_API_KEY", "sk-ant-eval");
+    await callWith(
+      new VocabuilderTranslateWordProvider({
+        config: { provider: "anthropic", model: "claude-opus-5-5", effort: "low" },
+      }),
+    );
+    const named = sentRequest().body;
+    expect(named.model).toBe("claude-opus-5-5");
+    expect(named.output_config).toMatchObject({ effort: "low" });
+
+    fetchMock.mockClear();
+    await callWith(new VocabuilderTranslateWordProvider({ config: { provider: "anthropic", effort: "high" } }));
+    const defaulted = sentRequest().body;
+    expect(defaulted.model).toBe("claude-haiku-5-5");
+    expect(defaulted.output_config).toMatchObject({ effort: "high" });
   });
 
   it("routes an openai-compatible entry to OPENAI_COMPATIBLE_BASE_URL with its configured model", async () => {
