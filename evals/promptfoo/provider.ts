@@ -20,6 +20,7 @@ export type CandidateRoute = (typeof CANDIDATE_ROUTES)[number];
 const ProviderConfigSchema = z.object({
   provider: z.enum(CANDIDATE_ROUTES),
   model: z.string().trim().min(1).optional(),
+  effort: z.string().trim().min(1).optional(),
 });
 
 type EvalProviderConfig = z.infer<typeof ProviderConfigSchema>;
@@ -45,7 +46,11 @@ const CANDIDATE_ENV = {
     baseUrl: "OPENAI_COMPATIBLE_BASE_URL",
     requireBaseUrl: true,
   },
-  openrouter: { provider: "openai-compatible", apiKey: "OPENROUTER_API_KEY", fixedBaseUrl: "https://openrouter.ai/api/v1" },
+  openrouter: {
+    provider: "openai-compatible",
+    apiKey: "OPENROUTER_API_KEY",
+    fixedBaseUrl: "https://openrouter.ai/api/v1",
+  },
 } as const satisfies Record<CandidateRoute, CandidateEnvSpec>;
 
 /** The variables a candidate route cannot run without, for the runner's pre-flight check. */
@@ -76,12 +81,13 @@ function resolveEvalProviderConfig(config: EvalProviderConfig, env: NodeJS.Proce
     "set it in .env.",
   );
   const apiBaseUrl = spec.fixedBaseUrl ?? (spec.baseUrl ? env[spec.baseUrl]?.trim() : undefined) ?? "";
-  return resolveProviderConfig({
+  const resolved = resolveProviderConfig({
     provider: spec.provider,
     apiKey: values[spec.apiKey],
     apiBaseUrl,
     translationModel: config.model ?? "",
   });
+  return config.effort ? { ...resolved, reasoningEffort: config.effort } : resolved;
 }
 
 export const EvalVarsSchema = z

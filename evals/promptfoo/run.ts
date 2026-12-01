@@ -10,10 +10,12 @@ import { fileSafe, readCodeState, recordRun, runDirName, suiteSha256 } from "./s
 const PROVIDER_MODULE = fileURLToPath(new URL("./provider.ts", import.meta.url));
 const RESULTS_DIR = fileURLToPath(new URL("../results", import.meta.url));
 
-const USAGE = `Usage: npm run eval -- --model <route>[/<model>] [--model …] --judge <route>/<model> [promptfoo options]
+const USAGE = `Usage: npm run eval -- --model <route>[/<model>][@<effort>] [--model …] --judge <route>/<model> [promptfoo options]
 
   --model   the translation under test; repeat it to compare routes side by side.
-            A route alone (--model anthropic) runs the app's default model.
+            A route alone (--model anthropic) runs the app's default model at its default effort.
+            @<effort> sends that reasoning effort instead (anthropic/claude-sonnet-5-5@low);
+            without it a named model gets no effort and runs at the API's default.
             Routes: ${CANDIDATE_ROUTES.join(", ")}
   --judge   the llm-rubric grader. Routes: gemini, anthropic, openai, openrouter, vertex, bedrock
 
@@ -99,6 +101,7 @@ const RUNNER_OWNED_FLAGS = new Set([
 interface Candidate {
   route: CandidateRoute;
   model?: string;
+  effort?: string;
 }
 
 interface EvalPlan {
@@ -129,8 +132,18 @@ function splitRouteId(flag: string, value: string): { route: string; model?: str
   return { route, model };
 }
 
+/** Split a trailing `@<effort>` off a `--model` value. */
+function splitEffort(value: string): { id: string; effort?: string } {
+  const at = value.lastIndexOf("@");
+  if (at === -1) return { id: value };
+  const effort = value.slice(at + 1);
+  if (!/^[a-z]+$/.test(effort)) throw usageError(`--model "${value}" must end in @<effort>, such as @low.`);
+  return { id: value.slice(0, at), effort };
+}
+
 function parseCandidate(value: string): Candidate {
-  const { route, model } = splitRouteId("--model", value);
+  const { id, effort } = splitEffort(value);
+  const { route, model } = splitRouteId("--model", id);
   if (!isCandidateRoute(route)) {
     if (isJudgeRoute(route)) {
       throw usageError(`"${route}" is a judge-only route; the app has no transport for it.`);
@@ -140,7 +153,7 @@ function parseCandidate(value: string): Candidate {
   if (!model && MODEL_REQUIRED_ROUTES.has(route)) {
     throw usageError(`--model ${route} has no default model; pass ${route}/<model>.`);
   }
-  return { route, model };
+  return { route, model, ...(effort ? { effort } : {}) };
 }
 
 function parseJudge(value: string): EvalPlan["judge"] {
@@ -180,11 +193,18 @@ function parseEvalArgs(args: string[]): EvalPlan {
 }
 
 function candidateLabel(candidate: Candidate): string {
-  return `${candidate.route}/${candidate.model ?? "default"}`;
+  const effort = candidate.effort ? `@${candidate.effort}` : "";
+  return `${candidate.route}/${candidate.model ?? "default"}${effort}`;
 }
 
 function resultSlug(candidates: Candidate[]): string {
-  return fileSafe(candidates.map((candidate) => `${candidate.route}-${candidate.model ?? "default"}`).join("+"));
+  return fileSafe(
+    candidates
+      .map((candidate) =>
+        [candidate.route, candidate.model ?? "default", ...(candidate.effort ? [candidate.effort] : [])].join("-"),
+      )
+      .join("+"),
+  );
 }
 
 function escapeRegExp(value: string): string {
@@ -243,7 +263,11 @@ function generatedConfig(plan: EvalPlan, env: NodeJS.ProcessEnv) {
     providers: plan.candidates.map((candidate) => ({
       id: `file://${PROVIDER_MODULE}`,
       label: candidateLabel(candidate),
-      config: { provider: candidate.route, ...(candidate.model ? { model: candidate.model } : {}) },
+      config: {
+        provider: candidate.route,
+        ...(candidate.model ? { model: candidate.model } : {}),
+        ...(candidate.effort ? { effort: candidate.effort } : {}),
+      },
     })),
     defaultTest: {
       options: {
@@ -310,7 +334,11 @@ async function runEval(args: string[], env: NodeJS.ProcessEnv, resultsDir: strin
   const filter = `^(?:${plan.candidates.map((candidate) => escapeRegExp(candidateLabel(candidate))).join("|")})$`;
 
   const context = { recordedAt: new Date(), code: readCodeState(), suiteSha256: suiteSha256() };
-  const runDir = path.join(resultsDir, "runs", runDirName(context.recordedAt, context.code, resultSlug(plan.candidates)));
+  const runDir = path.join(
+    resultsDir,
+    "runs",
+    runDirName(context.recordedAt, context.code, resultSlug(plan.candidates)),
+  );
   mkdirSync(runDir, { recursive: true });
   if (context.code.diff) writeFileSync(path.join(runDir, "changes.patch"), context.code.diff);
   const output = path.join(runDir, "promptfoo.json");
@@ -322,7 +350,18 @@ async function runEval(args: string[], env: NodeJS.ProcessEnv, resultsDir: strin
     const generated = path.join(directory, "run.json");
     writeFileSync(generated, JSON.stringify(generatedConfig(plan, env)));
     status = await runPromptfoo(
-      ["eval", ...plan.promptfooArgs, "-c", generated, "--filter-providers", filter, "-o", output, "--summary", summary],
+      [
+        "eval",
+        ...plan.promptfooArgs,
+        "-c",
+        generated,
+        "--filter-providers",
+        filter,
+        "-o",
+        output,
+        "--summary",
+        summary,
+      ],
       childEnv,
     );
   } finally {
@@ -381,10 +420,32 @@ if (import.meta.vitest) {
     });
 
     it("reads a route alone as the app's default model and collects repeated --model flags", () => {
-      const plan = parseEvalArgs(["--model", "gemini", "--model", "anthropic/claude-sonnet-5-5", "--judge", "gemini/x"]);
+      const plan = parseEvalArgs([
+        "--model",
+        "gemini",
+        "--model",
+        "anthropic/claude-sonnet-5-5",
+        "--judge",
+        "gemini/x",
+      ]);
       expect(plan.candidates).toEqual([
         { route: "gemini", model: undefined },
         { route: "anthropic", model: "claude-sonnet-5-5" },
+      ]);
+    });
+
+    it("reads a trailing @<effort> for a named model and for a route alone", () => {
+      const plan = parseEvalArgs([
+        "--model",
+        "anthropic/claude-sonnet-5-5@low",
+        "--model",
+        "gemini@medium",
+        "--judge",
+        "gemini/x",
+      ]);
+      expect(plan.candidates).toEqual([
+        { route: "anthropic", model: "claude-sonnet-5-5", effort: "low" },
+        { route: "gemini", model: undefined, effort: "medium" },
       ]);
     });
 
@@ -399,6 +460,8 @@ if (import.meta.vitest) {
       [["--model", "gemini", "--judge", "gemini"], /--judge needs a model/],
       [["--model", "gemini", "--judge", "openai-compatible/llama3"], /Unknown --judge route/],
       [["--model", "gemini/", "--judge", "gemini/x"], /must be <route> or <route>\/<model>/],
+      [["--model", "anthropic/claude-haiku-5-5@", "--judge", "gemini/x"], /must end in @<effort>/],
+      [["--model", "anthropic/claude-haiku-5-5@High", "--judge", "gemini/x"], /must end in @<effort>/],
       [["--model", "gemini", "--model", "gemini/other", "--judge", "gemini/x"], /given twice/],
       [["--model", "--judge", "gemini/x"], /--model needs a value/],
       [["--model", "gemini", "--judge", "gemini/x", "-o", "out.json"], /-o is set by the runner/],
@@ -420,8 +483,11 @@ if (import.meta.vitest) {
           { route: "gemini" },
           { route: "openrouter", model: "google/gemini-3.5-flash-lite" },
           { route: "openai-compatible", model: "qwen3:8b" },
+          { route: "anthropic", model: "claude-opus-5-5", effort: "low" },
         ]),
-      ).toBe("gemini-default+openrouter-google-gemini-3.5-flash-lite+openai-compatible-qwen3-8b");
+      ).toBe(
+        "gemini-default+openrouter-google-gemini-3.5-flash-lite+openai-compatible-qwen3-8b+anthropic-claude-opus-5-5-low",
+      );
     });
   });
 
@@ -454,15 +520,28 @@ if (import.meta.vitest) {
         { id: `file://${PROVIDER_MODULE}`, label: "openai/gpt-6", config: { provider: "openai", model: "gpt-6" } },
       ]);
     });
+
+    it("puts the effort in the candidate's label and config, so each effort gets its own score and baseline", () => {
+      const config = generatedConfig(
+        parseEvalArgs(["--model", "anthropic/claude-opus-5-5@low", "--judge", "gemini/x"]),
+        {},
+      );
+      expect(config.providers).toEqual([
+        {
+          id: `file://${PROVIDER_MODULE}`,
+          label: "anthropic/claude-opus-5-5@low",
+          config: { provider: "anthropic", model: "claude-opus-5-5", effort: "low" },
+        },
+      ]);
+    });
   });
 
   describe("checkCandidateEnvironment", () => {
     it("names every missing variable before any request", () => {
       expect(() =>
-        checkCandidateEnvironment(
-          [{ route: "anthropic" }, { route: "openai-compatible", model: "llama3" }],
-          { OPENAI_COMPATIBLE_API_KEY: "local" },
-        ),
+        checkCandidateEnvironment([{ route: "anthropic" }, { route: "openai-compatible", model: "llama3" }], {
+          OPENAI_COMPATIBLE_API_KEY: "local",
+        }),
       ).toThrow("Missing ANTHROPIC_API_KEY, OPENAI_COMPATIBLE_BASE_URL for --model.");
     });
   });
@@ -517,7 +596,10 @@ if (import.meta.vitest) {
     ])(
       "keeps a %s candidate on its own key when the judge on the same route has EVAL_JUDGE_API_KEY",
       async (route, judge, nativeEnv, header, key) => {
-        const env = judgeEnvironment(parseJudge(judge), { [nativeEnv]: "candidate-key", EVAL_JUDGE_API_KEY: "judge-key" });
+        const env = judgeEnvironment(parseJudge(judge), {
+          [nativeEnv]: "candidate-key",
+          EVAL_JUDGE_API_KEY: "judge-key",
+        });
         const fetchMock = vi.fn<typeof fetch>(async () => new Response("{}", { status: 401 }));
         vi.stubGlobal("fetch", fetchMock);
         vi.spyOn(console, "error").mockImplementation(() => {});
