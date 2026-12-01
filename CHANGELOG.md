@@ -1,5 +1,9 @@
 # VocaBuilder Changelog
 
+## [Fewer invented meanings] - {PR_MERGE_DATE}
+
+- A looked-up word now lists only the meanings it really has, instead of filling the list with made-up ones such as English `bread` as an adjective or Spanish `family` translated as `familiar`. Most everyday words show one or two meanings.
+
 ## [One translation per meaning] - {PR_MERGE_DATE}
 
 - Each meaning of a looked-up word now shows a single translation instead of several alternatives joined by commas, such as `провісник` for English `bellwether` rather than `провідник, лідер думки`. Alternatives that mean different things appear as separate meanings.
