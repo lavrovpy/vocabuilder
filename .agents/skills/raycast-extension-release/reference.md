@@ -70,7 +70,7 @@ Raycast's built-in Window Capture produces conforming geometry; hand-cropped scr
 | `npm run publish` → `npx @raycast/api@latest publish` | Opens the PR as a **draft** with `maintainer_can_modify: true`, and never marks it ready. Rejected under `--non-interactive` for public-store extensions. |
 | `ray build` | Defaults to `-e dev`. The store wants `-e dist`; the official template ships `"build": "ray build -e dist"`. |
 | `ray lint [-f] [-r]` | Validates the manifest, icons, and metadata as well as running ESLint and Prettier. `-r/--relaxed` turns off the manifest/icon/metadata validation. |
-| `npx @raycast/api@latest pull-contributions` | Required after anyone pushes to the PR branch, including Raycast's own merge job. |
+| `npx @raycast/api@latest pull-contributions` | Required after anyone pushes to the PR branch, including Raycast's own merge job, and after Raycast staff commit to the extension on the monorepo's `main` (description rewrites, dependency bumps). Run it at the start of every release. |
 | `ray migrate` | Wraps `@raycast/migration` to move to a newer API version. |
 | `ray evals`, `ray validate` | Undocumented on the CLI page. `ray evals` runs AI evals declared in `package.json` — unrelated to any promptfoo harness. |
 
