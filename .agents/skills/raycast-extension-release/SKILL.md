@@ -153,7 +153,16 @@ OID=$(gh api graphql -f query="{repository(owner:\"raycast\",name:\"extensions\"
 gh api "repos/raycast/extensions/git/trees/$OID?recursive=1" --jq '.tree[] | select(.type=="blob") | .path' | sort
 ```
 
-The rules this repo has broken: "README is the Store page" (developer instructions in the README) and "No repo-only or dev material" (a new top-level `docs/` folder). Keep a source-only file out of the Store with a root-anchored `.gitignore` entry such as `/docs/` or `/.coderabbit.yaml`: it stays tracked here and is never staged in the Store checkout.
+The rules this repo has broken: "README is the Store page" (developer instructions in the README) and "No repo-only or dev material" (a new top-level `docs/` folder). Keep a source-only file out of the Store with a root-anchored `.gitignore` entry such as `/docs/` or `/.coderabbit.yaml`: it stays tracked here and is never staged in the Store checkout. The entry stops only files the PR branch does not have yet. Once a publish has committed a file to `ext/<name>`, it stays in the PR until you delete it there:
+
+```bash
+F=extensions/$EXT/<path>
+gh api -X DELETE "repos/<you>/raycast-extensions/contents/$F" -f branch=ext/$EXT \
+  -f message="Remove source-only <path> from Store payload" \
+  -f sha="$(gh api "repos/<you>/raycast-extensions/contents/$F?ref=ext/$EXT" --jq .sha)"
+```
+
+Then check the PR's file list (`gh api --paginate repos/raycast/extensions/pulls/<n>/files`) before saying it is gone.
 
 **Bugs in the unpublished code.** Have a reviewer that has not seen your reasoning read the source diff since the published commit (Step 3), briefed with what the bots caught before:
 - cancellation that never reached a spawned process (`say`, `afplay` kept playing);
