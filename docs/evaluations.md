@@ -16,7 +16,7 @@ npm run eval -- --model anthropic/claude-sonnet-5-5 --judge vertex/gemini-3.1-pr
 | ----------------------- | ----: | ------------------------------------------------------------ |
 | `npm run eval:validate` |     — | Check configuration without keys or model calls.             |
 | `npm run eval:smoke`    |    12 | Quick iteration with fixed Latin, Cyrillic, and CJK cases.   |
-| `npm run eval`          |   131 | Routine regression check across all 17 supported languages.  |
+| `npm run eval`          |  ~130 | Routine regression check across all 17 supported languages.  |
 | `npm run eval:matrix`   |   272 | Check every directed language pair with a common-word probe. |
 
 The three run scripts take the same `--model` and `--judge` flags, and the case count applies to each `--model`. Any other argument goes to Promptfoo, such as `--filter-first-n 2`. Live runs make a candidate request and a semantic judge request for each case, except when input validation rejects the candidate locally. The matrix is intentionally opt-in because of its cost.

@@ -65,6 +65,7 @@ After the PR is opened, the Raycast team reviews it and may request changes. Onc
 - Use Vitest's in-source testing (`if (import.meta.vitest)`) to test private code without exporting it. Tests live inside the source file, sharing the same closure. They are **not** stripped by `ray build -e dist` — esbuild rewrites the guard to `if (<shim>.vitest)` and keeps the block, so test bodies and titles ship inside the bundle. Dead at runtime (the shim has no `vitest`), but do not put anything in one you would not publish.
 - Do not export functions, constants, or types solely for testing purposes.
 - Prefer tests that encode project behavior or contracts over tests that mirror declarations. For Zod schemas, do not add parse/not-parse cases merely proving required fields, enum rejection, or primitive types; test app-level invariants, hand-written schema drift, migration/storage boundaries, and behavior that would fail in production.
+- Test a hand-maintained list (eval cases, `LANGUAGES`) by its invariants: unique IDs, complete metadata, every required member present. Derive an expected size from its source, as `evals/promptfoo/suite.test.ts` builds the matrix pairs from `LANGUAGES`. A literal count such as `toHaveLength(131)` has no oracle: every addition forces an edit to the test, and no bug is caught.
 
 # Providers
 
