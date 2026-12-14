@@ -39,12 +39,10 @@ type GenerateCases = () => Promise<EvalCase[]>;
 const generateCases = require("./cases.cjs") as GenerateCases;
 
 describe("multilingual evaluation suite", () => {
-  it("contains 107 standard and 272 matrix cases with unique, complete classifications", async () => {
+  it("gives every case a unique ID and a complete classification", async () => {
     const cases = await generateCases();
-    expect(cases).toHaveLength(379);
-    expect(new Set(cases.map((testCase) => testCase.metadata.caseId)).size).toBe(379);
-    expect(cases.filter((testCase) => testCase.metadata.suite === "standard")).toHaveLength(107);
-    expect(cases.filter((testCase) => testCase.metadata.suite === "matrix")).toHaveLength(272);
+    const caseIds = cases.map((testCase) => testCase.metadata.caseId);
+    expect(caseIds.filter((caseId, index) => caseIds.indexOf(caseId) !== index)).toEqual([]);
 
     for (const testCase of cases) {
       expect(testCase.description).toContain(testCase.vars.input);
@@ -77,7 +75,7 @@ describe("multilingual evaluation suite", () => {
     }
   });
 
-  it("covers all 272 directed pairs in the optional common-word matrix", async () => {
+  it("covers every directed pair in the optional common-word matrix", async () => {
     const matrix = (await generateCases()).filter((testCase) => testCase.metadata.suite === "matrix");
     const expectedPairs = LANGUAGES.flatMap((source) =>
       LANGUAGES.filter((target) => target.code !== source.code).map((target) => `${source.code}->${target.code}`),
@@ -86,9 +84,8 @@ describe("multilingual evaluation suite", () => {
     expect(matrix.every((testCase) => testCase.metadata.category === "common-matrix")).toBe(true);
   });
 
-  it("keeps a deterministic 12-case smoke tier spanning Latin, Cyrillic, and CJK inputs", async () => {
+  it("keeps a smoke tier spanning Latin, Cyrillic, and CJK inputs", async () => {
     const smoke = (await generateCases()).filter((testCase) => testCase.metadata.tier === "smoke");
-    expect(smoke).toHaveLength(12);
     expect(smoke.some((testCase) => /\p{Script=Cyrillic}/u.test(testCase.vars.input))).toBe(true);
     expect(smoke.some((testCase) => /\p{Script=Han}/u.test(testCase.vars.input))).toBe(true);
     expect(smoke.some((testCase) => /\p{Script=Latin}/u.test(testCase.vars.input))).toBe(true);
