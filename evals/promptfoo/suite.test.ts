@@ -39,11 +39,11 @@ type GenerateCases = () => Promise<EvalCase[]>;
 const generateCases = require("./cases.cjs") as GenerateCases;
 
 describe("multilingual evaluation suite", () => {
-  it("contains 107 standard and 272 matrix cases with unique, complete classifications", async () => {
+  it("contains 131 standard and 272 matrix cases with unique, complete classifications", async () => {
     const cases = await generateCases();
-    expect(cases).toHaveLength(379);
-    expect(new Set(cases.map((testCase) => testCase.metadata.caseId)).size).toBe(379);
-    expect(cases.filter((testCase) => testCase.metadata.suite === "standard")).toHaveLength(107);
+    expect(cases).toHaveLength(403);
+    expect(new Set(cases.map((testCase) => testCase.metadata.caseId)).size).toBe(403);
+    expect(cases.filter((testCase) => testCase.metadata.suite === "standard")).toHaveLength(131);
     expect(cases.filter((testCase) => testCase.metadata.suite === "matrix")).toHaveLength(272);
 
     for (const testCase of cases) {
