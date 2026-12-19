@@ -1,6 +1,10 @@
 # VocaBuilder Changelog
 
-## [Sharper word meanings, a pronunciation key, and reverse-pair lookups] - {PR_MERGE_DATE}
+## [Full-height word details] - {PR_MERGE_DATE}
+
+- Long example sentences in the word detail pane are no longer cut off. The panel listing the pronunciation shortcuts is gone, so the entry uses the whole height of the pane in Translate, History and Flashcards. The shortcuts, `⌘⇧L` and `⌘⇧R`, are still in the Actions menu (`⌘K`).
+
+## [Sharper word meanings, a pronunciation key, and reverse-pair lookups] - 2026-12-06
 
 - A looked-up word now lists only the meanings it really has, instead of filling the list with made-up ones such as English `bread` as an adjective or Spanish `family` translated as `familiar`. Most everyday words show one or two meanings.
 - Each meaning of a looked-up word now shows a single translation instead of several alternatives joined by commas, such as `провісник` for English `bellwether` rather than `провідник, лідер думки`. Alternatives that mean different things appear as separate meanings.

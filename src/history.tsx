@@ -198,7 +198,7 @@ export default function History(props: { languagePair?: LanguagePair }) {
                 : { tag: { value: item.partOfSpeech, color: posColor(item.partOfSpeech) } },
               { text: relativeTime(item.timestamp) },
             ]}
-            detail={<TranslationDetail item={item} languagePair={languagePair} />}
+            detail={<TranslationDetail item={item} />}
             actions={
               <ActionPanel>
                 <Action

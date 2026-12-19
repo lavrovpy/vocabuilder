@@ -598,13 +598,7 @@ export default function Translate() {
                     : []),
                   { tag: { value: sense.partOfSpeech, color: posColor(sense.partOfSpeech) } },
                 ]}
-                detail={
-                  <TranslationDetail
-                    item={detailTranslation}
-                    languagePair={languagePair}
-                    originalInput={pendingWord.originalInput}
-                  />
-                }
+                detail={<TranslationDetail item={detailTranslation} originalInput={pendingWord.originalInput} />}
                 actions={
                   <ActionPanel>
                     <Action
@@ -649,7 +643,7 @@ export default function Translate() {
             title={truncate(result.word, 60)}
             subtitle={truncate(result.translation, 60)}
             accessories={[{ tag: { value: "text", color: Color.Purple } }]}
-            detail={<TranslationDetail item={result} languagePair={languagePair} />}
+            detail={<TranslationDetail item={result} />}
             actions={
               <ActionPanel>
                 <Action.CopyToClipboard
@@ -750,7 +744,7 @@ export default function Translate() {
                   : { tag: { value: item.partOfSpeech, color: posColor(item.partOfSpeech) } },
                 { text: relativeTime(item.timestamp) },
               ]}
-              detail={<TranslationDetail item={item} languagePair={languagePair} />}
+              detail={<TranslationDetail item={item} />}
               actions={
                 <ActionPanel>
                   <Action
