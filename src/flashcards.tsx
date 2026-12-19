@@ -1,6 +1,6 @@
 import { Action, ActionPanel, closeMainWindow, Color, Icon, List, showToast, Toast } from "@raycast/api";
 import PronounceAction from "./components/PronounceAction";
-import { DetailMetadata } from "./components/DetailMetadata";
+import { withPronounceHint } from "./components/pronounceHint";
 import { useEffect, useReducer, useRef } from "react";
 import LanguageConfigError from "./components/LanguageConfigError";
 import LanguagePairDropdown from "./components/LanguagePairDropdown";
@@ -263,7 +263,7 @@ export default function Flashcards(props: { languagePair?: LanguagePair }) {
   const isNew = !progress || progress.repetitions === 0;
   const position = `${state.currentIndex + 1} / ${state.sessionCards.length}`;
 
-  const detailMarkdown = buildFlashcardDetailMarkdown(card);
+  const detailMarkdown = withPronounceHint(buildFlashcardDetailMarkdown(card), languagePair);
 
   return (
     <List
@@ -279,9 +279,7 @@ export default function Flashcards(props: { languagePair?: LanguagePair }) {
         title={card.word}
         subtitle={state.revealed ? undefined : "···"}
         accessories={[isNew ? { tag: { value: "New", color: Color.Green } } : {}, { text: position }]}
-        detail={
-          <List.Item.Detail markdown={detailMarkdown} metadata={<DetailMetadata languagePair={languagePair} />} />
-        }
+        detail={<List.Item.Detail markdown={detailMarkdown} />}
         actions={
           <ActionPanel>
             {!state.revealed ? (

@@ -1,4 +1,4 @@
-import { Icon, List, getPreferenceValues } from "@raycast/api";
+import { getPreferenceValues } from "@raycast/api";
 import type { Keyboard } from "@raycast/api";
 import { LanguagePair } from "../lib/languages";
 import { SHORTCUTS, formatShortcut } from "../lib/shortcuts";
@@ -10,7 +10,7 @@ interface PronounceRow {
 }
 
 // Mirrors the guard inside PronounceAction, which renders nothing for a language
-// it cannot pronounce. A rail row without an action behind it is a lie.
+// it cannot pronounce. A hint without an action behind it is a lie.
 function pronounceRows(
   languagePair: LanguagePair,
   sourceTitle: string,
@@ -26,29 +26,21 @@ function pronounceRows(
   return rows;
 }
 
-interface DetailMetadataProps {
-  languagePair: LanguagePair;
-  sourceTitle?: string;
+function hintFooter(rows: PronounceRow[]): string {
+  if (rows.length === 0) return "";
+  const line = rows.map((row) => `${row.title} ${formatShortcut(row.shortcut)}`).join(" · ");
+  return `\n\n---\n\n*${line}*`;
 }
 
-// Raycast splits the detail pane once a metadata block exists. The markdown body
-// above it stays the dictionary entry; only the pronunciation rows live here.
-export function DetailMetadata({ languagePair, sourceTitle = "Pronounce Word" }: DetailMetadataProps) {
-  const rows = pronounceRows(languagePair, sourceTitle, getPreferenceValues<Preferences>());
-  if (rows.length === 0) return null;
-
-  return (
-    <List.Item.Detail.Metadata>
-      {rows.map((row) => (
-        <List.Item.Detail.Metadata.Label
-          key={row.title}
-          title={row.title}
-          icon={Icon.SpeakerHigh}
-          text={formatShortcut(row.shortcut)}
-        />
-      ))}
-    </List.Item.Detail.Metadata>
-  );
+// Appended to the markdown rather than passed as List.Item.Detail.Metadata: any
+// metadata block makes Raycast split the pane at a fixed ratio, and the markdown
+// above it then clips long example sentences.
+export function withPronounceHint(
+  markdown: string,
+  languagePair: LanguagePair,
+  sourceTitle = "Pronounce Word",
+): string {
+  return markdown + hintFooter(pronounceRows(languagePair, sourceTitle, getPreferenceValues<Preferences>()));
 }
 
 if (import.meta.vitest) {
@@ -103,6 +95,17 @@ if (import.meta.vitest) {
       expect(pronounceRows(pair("be", "uk"), "Pronounce Word", prefs).map((row) => row.title)).toEqual([
         "Pronounce Translation",
       ]);
+    });
+  });
+
+  describe("hintFooter", () => {
+    it("puts every chord on one closing line below a rule, so the entry above keeps the full pane", () => {
+      const footer = hintFooter(pronounceRows(pair("en", "uk"), "Pronounce Word", gemini));
+      expect(footer).toBe("\n\n---\n\n*Pronounce Word ⇧⌘L · Pronounce Translation ⇧⌘R*");
+    });
+
+    it("adds nothing, not even the rule, when neither language can be pronounced", () => {
+      expect(hintFooter(pronounceRows(pair("xx", "yy"), "Pronounce Word", gemini))).toBe("");
     });
   });
 }

@@ -58,8 +58,8 @@ describe("buildDetailMarkdown", () => {
     expect(md.trimEnd().endsWith("*")).toBe(true);
   });
 
-  // The chords are only rendered from SHORTCUTS, in the metadata rail. A modifier
-  // glyph reappearing in the markdown means a hardcoded hint has crept back in.
+  // The chords are only rendered from SHORTCUTS, by withPronounceHint. A modifier
+  // glyph in the entry body means a hardcoded hint has crept back in.
   it("never spells a keyboard chord into the markdown", () => {
     for (const md of [buildDetailMarkdown(wordItem), buildDetailMarkdown(textItem)]) {
       expect(md).not.toMatch(/[⌘⌥⇧⌃]/u);

@@ -26,7 +26,7 @@ export const SHORTCUTS = {
 } satisfies Record<string, Keyboard.Shortcut>;
 
 // Keyboard.Shortcut also admits a per-platform { Windows, macOS } object. The chord
-// invariants and the rail's formatter need the flat shape every entry above uses.
+// invariants and the hint's formatter need the flat shape every entry above uses.
 type Chord = { modifiers: Keyboard.KeyModifier[]; key: Keyboard.KeyEquivalent };
 
 // Apple's canonical order, not the order the modifiers array happens to be written
@@ -116,7 +116,7 @@ if (import.meta.vitest) {
       expect(formatShortcut({ modifiers: ["cmd", "opt", "ctrl", "shift"], key: "s" })).toBe("⌃⌥⇧⌘S");
     });
 
-    it("renders the pronounce chords the rail advertises", () => {
+    it("renders the pronounce chords the detail hint advertises", () => {
       expect(formatShortcut(SHORTCUTS.pronounceWord)).toBe("⇧⌘L");
       expect(formatShortcut(SHORTCUTS.pronounceTranslation)).toBe("⇧⌘R");
     });
