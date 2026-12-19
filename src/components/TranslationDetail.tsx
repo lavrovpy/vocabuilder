@@ -1,8 +1,6 @@
 import { List } from "@raycast/api";
 import { buildTextTranslationDetailMarkdown, buildTranslationDetailMarkdown } from "../lib/markdown";
-import { LanguagePair } from "../lib/languages";
 import { Translation } from "../lib/types";
-import { withPronounceHint } from "./pronounceHint";
 
 type TranslationDetailInput = Pick<
   Translation,
@@ -25,15 +23,9 @@ export function buildDetailMarkdown(item: TranslationDetailInput, originalInput?
 
 interface TranslationDetailProps {
   item: Translation;
-  languagePair: LanguagePair;
   originalInput?: string;
 }
 
-export function TranslationDetail({ item, languagePair, originalInput }: TranslationDetailProps) {
-  const sourceTitle = item.type === "text" ? "Pronounce Original" : "Pronounce Word";
-  return (
-    <List.Item.Detail
-      markdown={withPronounceHint(buildDetailMarkdown(item, originalInput), languagePair, sourceTitle)}
-    />
-  );
+export function TranslationDetail({ item, originalInput }: TranslationDetailProps) {
+  return <List.Item.Detail markdown={buildDetailMarkdown(item, originalInput)} />;
 }

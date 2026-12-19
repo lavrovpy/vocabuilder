@@ -26,24 +26,8 @@ export const SHORTCUTS = {
 } satisfies Record<string, Keyboard.Shortcut>;
 
 // Keyboard.Shortcut also admits a per-platform { Windows, macOS } object. The chord
-// invariants and the hint's formatter need the flat shape every entry above uses.
+// invariants need the flat shape every entry above uses.
 type Chord = { modifiers: Keyboard.KeyModifier[]; key: Keyboard.KeyEquivalent };
-
-// Apple's canonical order, not the order the modifiers array happens to be written
-// in — otherwise reordering an array would silently restyle the rendered chord.
-const MODIFIER_SYMBOLS: ReadonlyArray<[Keyboard.KeyModifier, string]> = [
-  ["ctrl", "⌃"],
-  ["opt", "⌥"],
-  ["shift", "⇧"],
-  ["cmd", "⌘"],
-];
-
-export function formatShortcut(shortcut: Chord): string {
-  const symbols = MODIFIER_SYMBOLS.filter(([modifier]) => shortcut.modifiers.includes(modifier)).map(
-    ([, symbol]) => symbol,
-  );
-  return `${symbols.join("")}${shortcut.key.toUpperCase()}`;
-}
 
 if (import.meta.vitest) {
   const { describe, it, expect } = import.meta.vitest;
@@ -106,23 +90,6 @@ if (import.meta.vitest) {
     it("gives each action its own chord", () => {
       const ids = entries.map(([, chord]) => chordId(chord));
       expect(new Set(ids).size).toBe(ids.length);
-    });
-  });
-
-  describe("formatShortcut", () => {
-    it("renders modifiers in ⌃⌥⇧⌘ order however the array is written", () => {
-      expect(formatShortcut({ modifiers: ["shift", "cmd"], key: "s" })).toBe("⇧⌘S");
-      expect(formatShortcut({ modifiers: ["cmd", "shift"], key: "s" })).toBe("⇧⌘S");
-      expect(formatShortcut({ modifiers: ["cmd", "opt", "ctrl", "shift"], key: "s" })).toBe("⌃⌥⇧⌘S");
-    });
-
-    it("renders the pronounce chords the detail hint advertises", () => {
-      expect(formatShortcut(SHORTCUTS.pronounceWord)).toBe("⇧⌘L");
-      expect(formatShortcut(SHORTCUTS.pronounceTranslation)).toBe("⇧⌘R");
-    });
-
-    it("renders an unmodified chord as the bare key", () => {
-      expect(formatShortcut(SHORTCUTS.rateAgain)).toBe("1");
     });
   });
 }

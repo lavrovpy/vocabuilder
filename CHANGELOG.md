@@ -2,7 +2,7 @@
 
 ## [Full-height word details] - {PR_MERGE_DATE}
 
-- Long example sentences in the word detail pane are no longer cut off. The pronunciation shortcuts moved from a panel fixed at the bottom of the pane to one line at the end of the entry, so the entry can use the whole height of the pane in Translate, History and Flashcards.
+- Long example sentences in the word detail pane are no longer cut off. The panel listing the pronunciation shortcuts is gone, so the entry uses the whole height of the pane in Translate, History and Flashcards. The shortcuts, `⌘⇧L` and `⌘⇧R`, are still in the Actions menu (`⌘K`).
 
 ## [Sharper word meanings, a pronunciation key, and reverse-pair lookups] - 2026-12-06
 

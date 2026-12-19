@@ -1,6 +1,5 @@
 import { Action, ActionPanel, closeMainWindow, Color, Icon, List, showToast, Toast } from "@raycast/api";
 import PronounceAction from "./components/PronounceAction";
-import { withPronounceHint } from "./components/pronounceHint";
 import { useEffect, useReducer, useRef } from "react";
 import LanguageConfigError from "./components/LanguageConfigError";
 import LanguagePairDropdown from "./components/LanguagePairDropdown";
@@ -263,7 +262,7 @@ export default function Flashcards(props: { languagePair?: LanguagePair }) {
   const isNew = !progress || progress.repetitions === 0;
   const position = `${state.currentIndex + 1} / ${state.sessionCards.length}`;
 
-  const detailMarkdown = withPronounceHint(buildFlashcardDetailMarkdown(card), languagePair);
+  const detailMarkdown = buildFlashcardDetailMarkdown(card);
 
   return (
     <List
