@@ -715,6 +715,14 @@ const realLookupCases = [
   [
     "en",
     "uk",
+    "crank",
+    "polysemy",
+    "hard",
+    "Cover the handle turned to drive a mechanism (such as корба, рукоятка or ручка), the informal noun for a person with odd or obsessive ideas (such as дивак), and the verb of turning such a handle or starting an engine with it (such as крутити, прокручувати or заводити). чудак for the person fails: it is a colloquial variant that Ukrainian usage guides correct to дивак.",
+  ],
+  [
+    "en",
+    "uk",
     "curb",
     "polysemy",
     "hard",
